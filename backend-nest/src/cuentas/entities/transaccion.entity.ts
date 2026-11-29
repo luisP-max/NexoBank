@@ -24,7 +24,7 @@ export class Transaccion {
     saldoPosterior: string;
 
     @Column({ nullable: true })
-    descricion: string
+    descripcion: string
     
     @CreateDateColumn({ name: 'fecha' })
     fecha: Date;
