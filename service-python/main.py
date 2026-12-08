@@ -78,3 +78,7 @@ def detect_high_transactions(threshold_cop: float = 400000.0):
     finally:
         cur.close()
         conn.close()
+
+
+# recuerda si salen las letras amarillas arriba es porque el ".vscode" no esta integrado en la carpeta NexoBanck 
+# tambien si lo intalas recuerda donde lo ubicas y le recargas el vscode si sigue el error
