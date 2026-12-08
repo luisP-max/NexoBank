@@ -90,3 +90,15 @@ cd ..
 ### Python Analytics (`http://localhost:8000`)
 * `GET /analytics/summary` — Calculate consolidated balance in COP and breakdown by operation type.
 * `GET /analytics/alerts` — Detect high-value transactions (`>= $400,000 COP`).
+
+---
+
+## 🚧 Project Status: Beta (Active Development)
+
+> **Note:** **NexoBank** is currently in its **Beta phase** and under active development. While core banking operations (deposits, withdrawals, transfers in COP, and real-time analytics) are fully functional, new features, security enhancements, and UI improvements are continuously being built and tested.
+
+### Upcoming Roadmap
+* [ ] User authentication and role-based access control (JWT)
+* [ ] Creation of new bank accounts directly from the dashboard
+* [ ] Colombian financial tax rules simulation (4x1000)
+* [ ] Interactive spending charts powered by Python analytics
