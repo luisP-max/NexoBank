@@ -29,7 +29,7 @@ def get_db_connection():
 def health_check():
     return {"service": "Nexobank Python Analytics", "status": "Active", "currency": "COP"}
 
-@app.get("/analytics/sumary")
+@app.get("/analytics/summary")
 def get_financial_summary():
     conn = get_db_connection()
     cur = conn.cursor()
@@ -59,7 +59,7 @@ def get_financial_summary():
 
 @app.get("/analytics/alerts")
 def detect_high_transactions(threshold_cop: float = 400000.0):
-    conn = get_db_connection
+    conn = get_db_connection()
     cur = conn.cursor()
     try:
         cur.execute ("""

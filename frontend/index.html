@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoBank | Digital Banking (COP)</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon-box">
+        <img src="assets/logo-icon.png" alt="NexoBank Icon" class="brand-icon">
+      </div>
+      <span class="brand-name">Nexo<span>Bank</span></span>
+    </div>
+    <div class="currency-badge">Currency: COP ($)</div>
+  </header>
+
+  <main class="container">
+    <!-- Python Analytics Summary -->
+    <section class="summary-banner" id="analytics-summary">
+      <div>
+        <p class="label">Total Consolidated Balance (Python Analytics)</p>
+        <h1 id="total-balance">$ 0</h1>
+      </div>
+      <div class="alerts-box">
+        <span class="label">High Transactions (&ge; $400.000)</span>
+        <strong id="alerts-count">0 alerts</strong>
+      </div>
+    </section>
+
+    <!-- Accounts Grid (NestJS) -->
+    <section>
+      <h2>My Accounts</h2>
+      <div class="accounts-grid" id="accounts-container"></div>
+    </section>
+
+    <!-- Operations & History -->
+    <div class="operations-layout">
+      <section class="card form-card">
+        <h2>New Operation</h2>
+        <form id="transaction-form">
+          <label for="op-type">Operation Type</label>
+          <select id="op-type" required>
+            <option value="TRANSFERENCIA">Transfer Between Accounts</option>
+            <option value="DEPOSITO">Deposit</option>
+            <option value="RETIRO">Withdraw</option>
+          </select>
+
+          <label for="source-account">Account</label>
+          <select id="source-account" required></select>
+
+          <div id="target-group">
+            <label for="target-account">Destination Account</label>
+            <select id="target-account"></select>
+          </div>
+
+          <label for="amount">Amount (COP)</label>
+          <input type="number" id="amount" min="1000" step="100" placeholder="e.g. 150000" required>
+
+          <label for="description">Description</label>
+          <input type="text" id="description" placeholder="e.g. Monthly savings">
+
+          <button type="submit" class="btn-primary">Execute Operation</button>
+          <p id="feedback-msg" class="feedback"></p>
+        </form>
+      </section>
+
+      <section class="card history-card">
+        <h2>Recent Transactions</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Amount (COP)</th>
+                <th>Balance After</th>
+                <th>Description</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

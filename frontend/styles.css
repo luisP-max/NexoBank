@@ -1,0 +1,95 @@
+:root {
+  --bg: #0b1120;
+  --card: #151f32;
+  --blue: #2563eb;
+  --cyan: #06b6d4;
+  --purple: #7c3aed;
+  --gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #7c3aed 100%);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #26334d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 2rem; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-icon-box {
+  width: 38px; height: 38px; background: #ffffff; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 5px; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+}
+.brand-icon { width: 100%; height: 100%; object-fit: contain; }
+.brand-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+.brand-name span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.currency-badge {
+  background: rgba(6, 182, 212, 0.12); color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+}
+
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; display: grid; gap: 2rem; }
+h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--text); }
+
+.summary-banner {
+  background: linear-gradient(135deg, #172554 0%, #1e1b4b 100%);
+  padding: 1.75rem 2rem; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.3);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+}
+.label { color: #cbd5e1; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+#total-balance {
+  font-size: 2.2rem; font-weight: 800; margin-top: 0.25rem;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.alerts-box { text-align: right; }
+.alerts-box strong { display: block; font-size: 1.25rem; color: #fbbf24; margin-top: 0.2rem; }
+
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.account-card {
+  background: var(--card); padding: 1.5rem; border-radius: 12px;
+  border: 1px solid var(--border); transition: transform 0.2s, border-color 0.2s;
+}
+.account-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.account-type { font-size: 0.8rem; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em; }
+.account-number { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+.account-balance { font-size: 1.65rem; font-weight: 700; }
+.overdraft { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+.operations-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; }
+@media (max-width: 820px) { .operations-layout { grid-template-columns: 1fr; } }
+
+.card { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
+form { display: grid; gap: 0.75rem; }
+label { font-size: 0.85rem; color: var(--muted); }
+input, select {
+  width: 100%; padding: 0.65rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+input:focus, select:focus { outline: none; border-color: var(--cyan); }
+
+.btn-primary {
+  margin-top: 0.5rem; padding: 0.8rem; border: none; border-radius: 8px;
+  background: var(--gradient); color: #ffffff; font-weight: 700; cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+.feedback { font-size: 0.85rem; min-height: 1.2rem; }
+
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
